@@ -4,7 +4,7 @@ A static catalog of practice backing tracks on YouTube. Tracks can be searched a
 
 Choosing a channel name fills the search. Choosing a style sets the style filter.
 
-The catalog is data v1: **82,021 tracks** from **519 channels**, checked against YouTube on 2026-11-26. See `data/README.md`. Fourteen channels (4,891 tracks) stay hidden until **Include channels under review** is turned on.
+The catalog is data v1: **82,057 tracks** from **520 channels**, checked against YouTube on 2026-11-26. See `data/README.md`. Fourteen channels (4,891 tracks) stay hidden until **Include channels under review** is turned on.
 
 Published with GitHub Pages at <https://mkpworks.github.io/backing-track-finder/>.
 

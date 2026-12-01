@@ -26,7 +26,7 @@ const facets = JSON.parse(fs.readFileSync(path.join(root, "data", "facets.json")
 const tracks = source.tracks;
 
 assert(source.sample === false, "researched catalog is not sample data");
-assert(tracks.length === 82021, "track count");
+assert(tracks.length === 82057, "track count");
 const facetIndex = Catalog.normalizeFacets(facets);
 for (const name of ["heavy metal", "grateful dead", "jazz", "blues", "funk", "rock"]) {
   assert(facetIndex.styles.includes(name), "facets style " + name);
@@ -40,19 +40,19 @@ assert(validate(tracks, facets, source).length === 0, validate(tracks, facets, s
 
 const channelFile = JSON.parse(fs.readFileSync(path.join(root, "data", "channels.json"), "utf8"));
 const reviewIds = new Set(channelFile.filter((item) => item.review_flag).map((item) => item.channel_id));
-assert(channelFile.length === 519, "channel file");
+assert(channelFile.length === 520, "channel file");
 assert(reviewIds.size === 14, "channels under review");
 
 const loaded = Catalog.buildIndex(tracks, facets, { reviewChannelIds: [...reviewIds] });
-assert(loaded.tracks.length === 82021, "index");
-assert(loaded.channels.length === 519, "channel index");
+assert(loaded.tracks.length === 82057, "index");
+assert(loaded.channels.length === 520, "channel index");
 
 function count(filters) {
   return tracks.reduce((sum, item) => sum + (Catalog.matches(item, filters, loaded) ? 1 : 0), 0);
 }
 
-assert(count({}) === 82021 - 4891, "review tracks hidden by default");
-assert(count({ includeReview: true }) === 82021, "review toggle shows every track");
+assert(count({}) === 82057 - 4891, "review tracks hidden by default");
+assert(count({ includeReview: true }) === 82057, "review toggle shows every track");
 assert(count({ practice: "guitar", includeReview: true }) === 27937, "guitar practice");
 assert(count({ omitted: "bass", includeReview: true }) === 4479, "bassless");
 assert(count({ omitted: "drums", includeReview: true }) === 5381, "drumless");
@@ -623,11 +623,11 @@ const catalogFile = JSON.parse(fs.readFileSync(path.join(built, "catalog.json"),
 assert(versionFile.version === "1" && catalogFile.version === "1", "schema version 1");
 assert(versionFile.generated_at === catalogFile.generated_at && /^\d{4}-\d{2}-\d{2}T/.test(versionFile.generated_at), "generated_at");
 assert(versionFile.sample === false && catalogFile.sample === false && versionFile.sharded === true, "researched build is sharded");
-assert(versionFile.tracks === 82021 && catalogFile.tracks === 82021, "built track count");
+assert(versionFile.tracks === 82057 && catalogFile.tracks === 82057, "built track count");
 assert(!Array.isArray(catalogFile.rows) && catalogFile.shards.length > 1, "built catalog keeps rows in shards");
 assert(catalogFile.review_channel_ids.length === 14, "review channel ids");
 const unpackedBuild = Catalog.unpackCatalog(catalogFile);
-assert(unpackedBuild.lazy === true && unpackedBuild.tracks.length === 0 && unpackedBuild.total === 82021, "lazy catalog");
+assert(unpackedBuild.lazy === true && unpackedBuild.tracks.length === 0 && unpackedBuild.total === 82057, "lazy catalog");
 assert(catalogFile.facets.styles["heavy metal"] === 4160, "built facets");
 for (const group of ["styles", "key", "progression", "kind", "scale", "tags", "omitted_instruments", "target_instruments"]) {
   const keys = Object.keys(catalogFile.facets[group] || {});
